@@ -104,4 +104,66 @@ Dentro da pasta do projeto onde o **FunSharp** será instalado, digite `dotnet a
 
 # Res e Res\<T\>
 
-bla bla bla
+Os tipos `Res` e `Res<T>` encapsulam o resultado de uma operação sem retorno de valor (`Res`) e com retorno de valor (`Res<T>`).
+
+## Sem retorno de valor (Res)
+
+Ao invés de `void`, usar o tipo `Res` como retorno de um método que não retorna valor trará muito mais segurança e clareza.
+
+Ao invés de:
+
+```csharp
+public void InsereUsuarioNoBanco(Usuario usuario)
+{
+    try
+    {
+        repository.Insert(usuario);
+    }
+    catch (Exception ex)
+    {
+        // grava log
+    }
+}
+```
+Faça assim com **FunSharp**:
+
+```csharp
+using FunSharp;
+
+
+public Res InsereUsuarioNoBanco(Usuario usuario)
+{
+    try
+    {
+        repository.Insert(usuario);
+        return Res.Success();
+    }
+    catch (Exception ex)
+    {
+        // grava log
+        return new Error(ex, "Erro ao salvar dados do usuário.");
+    }
+}
+```
+E para invocar o método:
+
+```csharp
+var resultado = obj.InsereUsuarioNoBanco(usuario);
+var mensagem = resultado.Match<string>(
+                    success: () => "Sucesso",
+                    error: err => err.Message
+                );
+```
+É possível também usar os métodos `OnError()` e `OnSuccess()` para realizar operações que sejam necessárias em cada um desses contextos, antes do método `Match`. Por exemplo, se houver erro, gravar na log de erros:
+
+```csharp
+var mensagem = resultado
+                .OnError(err => logger.LogError(err.Exception, err.Message))
+                .Match<string>(
+                    success: () => "Sucesso",
+                    error: err => err.Message
+                );
+```
+
+
+
