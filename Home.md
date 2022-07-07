@@ -165,5 +165,40 @@ var mensagem = resultado
                 );
 ```
 
+## Com retorno de valor (Res\<T\>)
+
+Além do exemplo da seção **1. Motivação**, vamos criar um outro exemplo e ver o que mais o tipo `Res<T>` pode nos oferecer:
+
+```csharp
+using FunSharp;
+
+
+public Res<string> ObterEndereço(string cep)
+{
+    try
+    {
+        return servico.ObterEndereco(cep);
+    }
+    catch(Exception ex)
+    {
+       return new Error(ex, "Erro ao obter o endereço pelo CEP.");
+    }
+}
+// Executando o método e obtendo o resultado
+var resultado = ObterEndereco(cep);
+```
+
+### GetValueOrElse()
+
+Em alguns casos não necessitamos tratar o erro e só queremos saber do valor. Para isso, existe o método **GetValueOrElse()**:
+
+```csharp
+// Se o valor não puder ser obtido, retorna "Endereço não encontrado".
+string endereco = resultado.GetValueOrElse("Endereço não encontrado.");
+```
+
+### Then()
+
+O tipo `Res<T>` possibilita encadear execuções usando o método **Then()**. O método **Then()** é análogo à função **map** da maioria das linguagens funcionais: ele recebe uma função que transforma o valor, retornando o valor transformado.
 
 
