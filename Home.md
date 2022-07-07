@@ -49,6 +49,10 @@ E caso o valor seja **NULL**, pode ter sido por não existir no banco de dados *
 **FunSharp** oferece uma interface fluída para que possamos tratar estas questões de uma forma muito simples, usando o *pattern* [**Monad**](https://mikhail.io/2018/07/monads-explained-in-csharp-again/). Reescrevendo o método acima, basta você envolver o tipo de retorno em um tipo `Res<T>`, no caso, `Res<Pessoa>`, ou seja, o resultado da obtenção do objeto `Pessoa`:
 
 ```csharp
+using FunSharp;
+
+
+
 public Res<Pessoa> ObterPessoa(int id)
 {
     try
