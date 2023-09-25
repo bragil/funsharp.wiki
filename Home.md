@@ -6,7 +6,7 @@ FunSharp oferece uma abordagem funcional para o tratamento de erros e valores nu
 
 [1. Motivação](#motivação)\
 [2. Instalação](#instalação)\
-[3. Res e Res\<T\>](#res-e-rest)
+[3. Result\<T\>](#res-e-rest)
 
 
 # Motivação
